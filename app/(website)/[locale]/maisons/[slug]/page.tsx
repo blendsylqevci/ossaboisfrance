@@ -129,9 +129,8 @@ export async function generateStaticParams() {
       limit: 100,
       select: { slug: true }
     });
-    return houses.docs.map((doc) => ({
-      slug: doc.slug,
-    }));
+    const slugs = new Set([...houses.docs.map((doc) => doc.slug), ...pitchedRoofModels.keys()]);
+    return Array.from(slugs, (slug) => ({ slug }));
   } catch (e) {
     console.error('Failed to generate static params:', e);
     return [];

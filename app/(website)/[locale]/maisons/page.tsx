@@ -160,7 +160,6 @@ export default async function HousesPage({ params }: HousesPageProps) {
         description: roofDescription[locale],
         image: `/images/marketing/${model}-toiture-enduit.webp`,
         imageBardage: `/images/marketing/${model}-toiture-bardage.webp`,
-        catalogOnly: true,
       });
     }
   }

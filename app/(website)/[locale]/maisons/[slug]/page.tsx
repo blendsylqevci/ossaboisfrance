@@ -51,7 +51,13 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ossaboisfrance.com
 
 type HouseDetailPageProps = {
   params: Promise<{ locale: Locale; slug: string }>;
+  searchParams: Promise<{ facade?: string }>;
 };
+
+const pitchedRoofModels = new Map([
+  ["boreale-me-kulm", { title: "Boréale", imagePrefix: "boreale" }],
+  ["escape-villa-me-kulm", { title: "Escape Villa", imagePrefix: "escape-villa" }],
+]);
 
 const getHouseBySlug = cache(async (locale: Locale, slug: string) => {
   const payload = await getPayload({ config });
@@ -73,7 +79,10 @@ export async function generateMetadata({ params }: HouseDetailPageProps): Promis
 
   try {
     const houseDoc = await getHouseBySlug(locale, resolvedSlug);
-    if (!houseDoc) return {};
+    if (!houseDoc) {
+      const model = pitchedRoofModels.get(resolvedSlug);
+      return model ? { title: model.title + " | Ossa Bois France" } : {};
+    }
     const rawTitle = typeof houseDoc.title === 'string' ? houseDoc.title : 'Maison';
     const translatedTitle = translateText(rawTitle, locale);
     
@@ -129,7 +138,7 @@ export async function generateStaticParams() {
   }
 }
 
-export default async function HouseDetailPage({ params }: HouseDetailPageProps) {
+export default async function HouseDetailPage({ params, searchParams }: HouseDetailPageProps) {
   const { locale, slug } = await params;
 
   // Perform permanent 308 redirect if the requested slug is an old one
@@ -160,6 +169,44 @@ export default async function HouseDetailPage({ params }: HouseDetailPageProps) 
   ]);
 
   if (!houseDoc) {
+    const model = pitchedRoofModels.get(slug);
+    if (model) {
+      const facade = (await searchParams).facade === "bardage" ? "bardage" : "enduit";
+      const labels = {
+        fr: ["Façade", "Enduit blanc", "Bardage bois"],
+        en: ["Facade", "White render", "Timber cladding"],
+        de: ["Fassade", "Weißer Putz", "Holzverkleidung"],
+        nl: ["Gevel", "Wit pleisterwerk", "Houten gevelbekleding"],
+      }[locale];
+      return (
+        <section className="house-detail-shell">
+          <HouseTitleDispatcher title={model.title} />
+          <div className="container house-detail-back">
+            <Link href={`/${locale}/maisons`}>← {dict.configurator.labels.backToModels}</Link>
+          </div>
+          <div className="container house-detail-hero">
+            <div className="house-detail-media">
+              <Image src={`/images/marketing/${model.imagePrefix}-toiture-${facade}.webp`} alt={model.title + " — " + labels[facade === "bardage" ? 2 : 1]} width={1800} height={1013} preload />
+            </div>
+            <div className="house-detail-copy">
+              <h1>{model.title}</h1>
+              <h2>{labels[0]}</h2>
+              <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+                {(["enduit", "bardage"] as const).map((value, index) => (
+                  <Link key={value} href={`/${locale}/maisons/${slug}?facade=${value}`} scroll={false}
+                    aria-current={facade === value ? "true" : undefined}
+                    style={{ fontWeight: facade === value ? 700 : 400, textDecoration: facade === value ? "underline" : "none" }}>
+                    {labels[index + 1]}
+                  </Link>
+                ))}
+              </div>
+              <p>{dict.configurator.labels.priceOnRequest}</p>
+              <Link className="house-detail-cta" href={`/${locale}/contact`}>{dict.configurator.labels.askQuote}</Link>
+            </div>
+          </div>
+        </section>
+      );
+    }
     notFound();
   }
 

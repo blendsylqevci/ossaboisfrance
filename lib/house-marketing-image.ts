@@ -22,6 +22,14 @@ const marketingImages: Readonly<Record<string, MarketingImage>> = {
     enduit: "/images/marketing/asebra-attique-enduit-estate-20261019-4k.webp",
     bardage: "/images/marketing/asebra-attique-bardage-estate-20261019-4k.webp",
   },
+  "boreale-me-kulm": {
+    enduit: "/images/marketing/boreale-toiture-enduit.webp",
+    bardage: "/images/marketing/boreale-toiture-bardage.webp",
+  },
+  "escape-villa-me-kulm": {
+    enduit: "/images/marketing/escape-villa-toiture-enduit.webp",
+    bardage: "/images/marketing/escape-villa-toiture-bardage.webp",
+  },
   "boreale-me-atike": {
     enduit: "/images/marketing/boreale-enduit-estate-20261019-4k.webp",
     bardage: "/images/marketing/boreale-bardage-estate-20261019-4k.webp",

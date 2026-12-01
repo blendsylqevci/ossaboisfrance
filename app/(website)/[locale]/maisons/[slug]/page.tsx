@@ -1,4 +1,3 @@
-import { PitchedRoofConfigurator } from "@/components/PitchedRoofConfigurator";
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -54,11 +53,6 @@ type HouseDetailPageProps = {
   params: Promise<{ locale: Locale; slug: string }>;
 };
 
-const pitchedRoofModels = new Map([
-  ["boreale-me-kulm", { title: "Boréale", imagePrefix: "boreale" }],
-  ["escape-villa-me-kulm", { title: "Escape Villa", imagePrefix: "escape-villa" }],
-]);
-
 const getHouseBySlug = cache(async (locale: Locale, slug: string) => {
   const payload = await getPayload({ config });
   const result = await payload.find({
@@ -79,10 +73,7 @@ export async function generateMetadata({ params }: HouseDetailPageProps): Promis
 
   try {
     const houseDoc = await getHouseBySlug(locale, resolvedSlug);
-    if (!houseDoc) {
-      const model = pitchedRoofModels.get(resolvedSlug);
-      return model ? { title: model.title + " | Ossa Bois France" } : {};
-    }
+    if (!houseDoc) return {};
     const rawTitle = typeof houseDoc.title === 'string' ? houseDoc.title : 'Maison';
     const translatedTitle = translateText(rawTitle, locale);
     
@@ -129,8 +120,9 @@ export async function generateStaticParams() {
       limit: 100,
       select: { slug: true }
     });
-    const slugs = new Set([...houses.docs.map((doc) => doc.slug), ...pitchedRoofModels.keys()]);
-    return Array.from(slugs, (slug) => ({ slug }));
+    return houses.docs.map((doc) => ({
+      slug: doc.slug,
+    }));
   } catch (e) {
     console.error('Failed to generate static params:', e);
     return [];
@@ -168,11 +160,6 @@ export default async function HouseDetailPage({ params }: HouseDetailPageProps) 
   ]);
 
   if (!houseDoc) {
-    const model = pitchedRoofModels.get(slug);
-    if (model) {
-      return <PitchedRoofConfigurator model={model} locale={locale} back={dict.configurator.labels.backToModels}
-        price={dict.configurator.labels.priceOnRequest} quote={dict.configurator.labels.askQuote} />;
-    }
     notFound();
   }
 

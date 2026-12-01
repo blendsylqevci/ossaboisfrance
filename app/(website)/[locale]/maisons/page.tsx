@@ -144,26 +144,6 @@ export default async function HousesPage({ params }: HousesPageProps) {
     };
   });
 
-  const plainPied = categories.find((category) => category.slug === "maison-plein-pied");
-  const roofDescription = {
-    fr: "Maison de plain-pied à toiture à deux pans, présentée en enduit blanc et en bardage bois.",
-    en: "Single-storey home with a pitched roof, shown in white render and timber cladding.",
-    de: "Eingeschossiges Haus mit Satteldach, in weißem Putz und mit Holzfassade dargestellt.",
-    nl: "Gelijkvloerse woning met zadeldak, afgebeeld met wit pleisterwerk en houten gevelbekleding.",
-  };
-  if (plainPied) {
-    for (const [model, title] of [["boreale", "Boréale"], ["escape-villa", "Escape Villa"]]) {
-      const slug = model + "-me-kulm";
-      if (houses.some((house) => house.slug === slug)) continue;
-      houses.push({
-        slug, title, categorySlug: plainPied.slug, categoryName: plainPied.title,
-        description: roofDescription[locale],
-        image: `/images/marketing/${model}-toiture-enduit.webp`,
-        imageBardage: `/images/marketing/${model}-toiture-bardage.webp`,
-      });
-    }
-  }
-
   return (
     <HousesArchive 
       locale={locale} 

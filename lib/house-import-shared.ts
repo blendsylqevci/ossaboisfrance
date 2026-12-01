@@ -4,6 +4,8 @@ export const ME_KULM_HOUSE_SLUGS = [
   "enea-avec-toit",
   "emeraude-me-kulm",
   "ambre-me-kulm",
+  "boreale-me-kulm",
+  "escape-villa-me-kulm",
   "a-frame-house-me-kulm",
   "amethyste-me-kulm",
 ] as const;

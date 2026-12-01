@@ -40,7 +40,9 @@ describe("house-import-shared", () => {
   });
 
   it("lists all me kulm house slugs", () => {
-    assert.equal(ME_KULM_HOUSE_SLUGS.length, 6);
+    assert.equal(ME_KULM_HOUSE_SLUGS.length, 8);
+    assert.equal(isMeKulmHouseSlug("boreale-me-kulm"), true);
+    assert.equal(isMeKulmHouseSlug("escape-villa-me-kulm"), true);
     assert.equal(isMeKulmHouseSlug("enea-avec-toit"), true);
     assert.equal(isMeKulmHouseSlug("france-comble"), false);
   });

@@ -1,3 +1,4 @@
+import { borealeRoofImport, escapeVillaRoofImport } from "@/lib/house-import-configs/boreale-escape-roofs";
 import type { HouseImportConfig } from "@/lib/house-import";
 import { buildHouseImportConfigFromDefinition } from "@/lib/build-house-import-config";
 import { additionalHouseImportDefinitions } from "@/lib/house-import-definitions";
@@ -50,6 +51,8 @@ const manualConfigs: HouseImportConfig[] = [
   eneaMeKulmImportConfig,
   emeraudeMeKulmImportConfig,
   ambreMeKulmImportConfig,
+  borealeRoofImport,
+  escapeVillaRoofImport,
   aFrameHouseMeKulmImportConfig,
   amethysteMeKulmImportConfig,
   floraAvecAttiqueImportConfig,

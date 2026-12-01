@@ -1,3 +1,4 @@
+import { PitchedRoofConfigurator } from "@/components/PitchedRoofConfigurator";
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -51,7 +52,6 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ossaboisfrance.com
 
 type HouseDetailPageProps = {
   params: Promise<{ locale: Locale; slug: string }>;
-  searchParams: Promise<{ facade?: string }>;
 };
 
 const pitchedRoofModels = new Map([
@@ -138,7 +138,7 @@ export async function generateStaticParams() {
   }
 }
 
-export default async function HouseDetailPage({ params, searchParams }: HouseDetailPageProps) {
+export default async function HouseDetailPage({ params }: HouseDetailPageProps) {
   const { locale, slug } = await params;
 
   // Perform permanent 308 redirect if the requested slug is an old one
@@ -171,41 +171,8 @@ export default async function HouseDetailPage({ params, searchParams }: HouseDet
   if (!houseDoc) {
     const model = pitchedRoofModels.get(slug);
     if (model) {
-      const facade = (await searchParams).facade === "bardage" ? "bardage" : "enduit";
-      const labels = {
-        fr: ["Façade", "Enduit blanc", "Bardage bois"],
-        en: ["Facade", "White render", "Timber cladding"],
-        de: ["Fassade", "Weißer Putz", "Holzverkleidung"],
-        nl: ["Gevel", "Wit pleisterwerk", "Houten gevelbekleding"],
-      }[locale];
-      return (
-        <section className="house-detail-shell">
-          <HouseTitleDispatcher title={model.title} />
-          <div className="container house-detail-back">
-            <Link href={`/${locale}/maisons`}>← {dict.configurator.labels.backToModels}</Link>
-          </div>
-          <div className="container house-detail-hero">
-            <div className="house-detail-media">
-              <Image src={`/images/marketing/${model.imagePrefix}-toiture-${facade}.webp`} alt={model.title + " — " + labels[facade === "bardage" ? 2 : 1]} width={1800} height={1013} preload />
-            </div>
-            <div className="house-detail-copy">
-              <h1>{model.title}</h1>
-              <h2>{labels[0]}</h2>
-              <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-                {(["enduit", "bardage"] as const).map((value, index) => (
-                  <Link key={value} href={`/${locale}/maisons/${slug}?facade=${value}`} scroll={false}
-                    aria-current={facade === value ? "true" : undefined}
-                    style={{ fontWeight: facade === value ? 700 : 400, textDecoration: facade === value ? "underline" : "none" }}>
-                    {labels[index + 1]}
-                  </Link>
-                ))}
-              </div>
-              <p>{dict.configurator.labels.priceOnRequest}</p>
-              <Link className="house-detail-cta" href={`/${locale}/contact`}>{dict.configurator.labels.askQuote}</Link>
-            </div>
-          </div>
-        </section>
-      );
+      return <PitchedRoofConfigurator model={model} locale={locale} back={dict.configurator.labels.backToModels}
+        price={dict.configurator.labels.priceOnRequest} quote={dict.configurator.labels.askQuote} />;
     }
     notFound();
   }

@@ -21,6 +21,7 @@ export type CMSCategoryItem = {
 };
 
 export type CMSHouseItem = {
+  catalogOnly?: boolean;
   slug: string;
   title: string;
   categoryName: string;
@@ -287,14 +288,14 @@ function HouseCard({ house, locale, dict, onOpenPlanimetry }: { house: CMSHouseI
         </div>
         <p className="house-archive-card-desc">{house.description}</p>
         
-        <div className="house-archive-card-footer">
+        {!house.catalogOnly && <div className="house-archive-card-footer">
           <Link className="house-archive-button" href={`/${locale}/maisons/${house.slug}`}>
             <span>{dict.configureBtn}</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </Link>
-        </div>
+        </div>}
       </div>
     </article>
   );

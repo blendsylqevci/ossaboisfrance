@@ -8,7 +8,7 @@ type Project = {
   id: string;
   title: string;
   category: string;
-  location: string;
+  location?: string;
   images: string[];
   mapUrl?: string;
   video?: string;
@@ -20,6 +20,15 @@ type RealisationsPageClientProps = {
 };
 
 const projectsData: Project[] = [{
+  id: "maison-avec-veranda",
+  title: "Maison avec véranda",
+  category: "Projet finie",
+  images: [
+    "/images/realisations/maison-avec-veranda/facade-veranda.webp",
+    "/images/realisations/maison-avec-veranda/porche-couvert.webp",
+    "/images/realisations/maison-avec-veranda/detail-veranda.webp",
+  ],
+}, {
   id: "geneve",
   title: "Project A Geneve",
   category: "Projet finie",
@@ -59,6 +68,9 @@ export function RealisationsPageClient({ locale, dict }: RealisationsPageClientP
 
   // Helper function to translate model titles and details
   const translateTitle = (title: string) => {
+    if (title === "Maison avec véranda") {
+      return { fr: title, en: "House with a glass veranda", de: "Haus mit Wintergarten", nl: "Woning met serre" }[locale] || title;
+    }
     if (title === "Montage sur chantier") {
       return { en: "On-site assembly", de: "Montage vor Ort", nl: "Montage op locatie", fr: title }[locale] || title;
     }
@@ -194,9 +206,11 @@ export function RealisationsPageClient({ locale, dict }: RealisationsPageClientP
             <div className="gallery-item-overlay">
               <span className="gallery-item-category">{translateCategory(project.category)}</span>
               <h3 className="gallery-item-title">{translateTitle(project.title)}</h3>
-              <div className="gallery-item-meta">
-                <span>{translateLocation(project.location)}</span>
-              </div>
+              {project.location && (
+                <div className="gallery-item-meta">
+                  <span>{translateLocation(project.location)}</span>
+                </div>
+              )}
               <span className="gallery-view-album">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="album-icon">
                   <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
@@ -253,10 +267,10 @@ export function RealisationsPageClient({ locale, dict }: RealisationsPageClientP
                 <h2>{translateTitle(selectedProject.title)}</h2>
                 <p className="lightbox-meta-details">
                   <span>{translateCategory(selectedProject.category)}</span>
-                  <span className="dot-sep">•</span>
+                  {(selectedProject.mapUrl || selectedProject.location) && <span className="dot-sep">•</span>}
                   {selectedProject.mapUrl ? (
                     <a href={selectedProject.mapUrl} target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
-                  ) : <span>{translateLocation(selectedProject.location)}</span>}
+                  ) : selectedProject.location && <span>{translateLocation(selectedProject.location)}</span>}
                   {selectedProject.video && (
                     <a href={selectedProject.video} target="_blank" rel="noopener noreferrer">▶ {locale === "fr" ? "Vidéo" : "Video"}</a>
                   )}

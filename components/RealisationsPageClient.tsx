@@ -6,7 +6,7 @@ import { Locale } from "@/lib/i18n";
 
 type Project = {
   id: string;
-  title: string;
+  title: string | Record<Locale, string>;
   category: string;
   location?: string;
   images: string[];
@@ -20,6 +20,25 @@ type RealisationsPageClientProps = {
 };
 
 const projectsData: Project[] = [{
+  id: "maison-bardage-bois",
+  title: { fr: "Maison à bardage bois", en: "Timber-clad house", de: "Haus mit Holzfassade", nl: "Woning met houten gevelbekleding" },
+  category: "Projet finie",
+  images: [
+    "/images/realisations/maison-bardage-bois/terrasse.avif",
+    "/images/realisations/maison-bardage-bois/facade-jardin.avif",
+    "/images/realisations/maison-bardage-bois/vue-laterale.avif",
+    "/images/realisations/maison-bardage-bois/angle.avif",
+  ],
+}, {
+  id: "maison-enduit-blanc",
+  title: { fr: "Maison à enduit blanc", en: "White-rendered house", de: "Haus mit weißer Putzfassade", nl: "Woning met wit pleisterwerk" },
+  category: "Projet finie",
+  images: [
+    "/images/realisations/maison-enduit-blanc/garage.avif",
+    "/images/realisations/maison-enduit-blanc/entree.avif",
+    "/images/realisations/maison-enduit-blanc/baie-vitree.avif",
+  ],
+}, {
   id: "maison-avec-veranda",
   title: "Maison avec véranda",
   category: "Projet finie",
@@ -67,7 +86,8 @@ export function RealisationsPageClient({ locale, dict }: RealisationsPageClientP
   const translateCategory = (category: string) => categoryLabels[category][locale];
 
   // Helper function to translate model titles and details
-  const translateTitle = (title: string) => {
+  const translateTitle = (title: Project["title"]) => {
+    if (typeof title !== "string") return title[locale];
     if (title === "Maison avec véranda") {
       return { fr: title, en: "House with a glass veranda", de: "Haus mit Wintergarten", nl: "Woning met serre" }[locale] || title;
     }
@@ -294,9 +314,11 @@ export function RealisationsPageClient({ locale, dict }: RealisationsPageClientP
                       onClick={() => setCurrentImageIndex(idx)}
                     >
                       <div className="lightbox-thumb-img-wrapper">
-                        <img
+                        <Image
                           src={img}
                           alt={`Miniature ${idx + 1}`}
+                          width={72}
+                          height={48}
                           className="lightbox-thumb-img"
                         />
                       </div>

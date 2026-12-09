@@ -20,6 +20,17 @@ type RealisationsPageClientProps = {
 };
 
 const projectsData: Project[] = [{
+  id: "maison-laurent",
+  title: "MAISON LAURENT",
+  category: "Projet finie",
+  images: [
+    "/images/realisations/maison-laurent/vue-ensemble.avif",
+    "/images/realisations/maison-laurent/terrasse.avif",
+    "/images/realisations/maison-laurent/facade-laterale.avif",
+    "/images/realisations/maison-laurent/entree.avif",
+    "/images/realisations/maison-laurent/detail-toiture.avif",
+  ],
+}, {
   id: "maison-bois-et-enduit",
   title: {
     fr: "Maison à façade bois et enduit",

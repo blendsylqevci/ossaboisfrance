@@ -20,6 +20,22 @@ type RealisationsPageClientProps = {
 };
 
 const projectsData: Project[] = [{
+  id: "maison-bois-et-enduit",
+  title: {
+    fr: "Maison à façade bois et enduit",
+    en: "House with timber cladding and render",
+    de: "Haus mit Holz- und Putzfassade",
+    nl: "Woning met hout en pleisterwerk",
+  },
+  category: "Projet finie",
+  images: [
+    "/images/realisations/maison-bois-et-enduit/facade-jardin.avif",
+    "/images/realisations/maison-bois-et-enduit/entree.avif",
+    "/images/realisations/maison-bois-et-enduit/facade-laterale.avif",
+    "/images/realisations/maison-bois-et-enduit/pignons.avif",
+    "/images/realisations/maison-bois-et-enduit/vue-ensoleillee.avif",
+  ],
+}, {
   id: "charbonie",
   title: "CHARBONIE",
   category: "Projet finie",

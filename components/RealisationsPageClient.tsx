@@ -20,6 +20,27 @@ type RealisationsPageClientProps = {
 };
 
 const projectsData: Project[] = [{
+  id: "charbonie",
+  title: "CHARBONIE",
+  category: "Projet finie",
+  images: [
+    "/images/realisations/charbonie/vue-rue.avif",
+    "/images/realisations/charbonie/facade.avif",
+    "/images/realisations/charbonie/detail-toiture.avif",
+    "/images/realisations/charbonie/angle-rue.avif",
+    "/images/realisations/charbonie/balcon.avif",
+  ],
+}, {
+  id: "gomes",
+  title: "GOMES",
+  category: "Projet finie",
+  images: [
+    "/images/realisations/gomes/vue-ensemble.avif",
+    "/images/realisations/gomes/entree.avif",
+    "/images/realisations/gomes/vue-laterale.avif",
+    "/images/realisations/gomes/garage.avif",
+  ],
+}, {
   id: "maison-bardage-bois",
   title: { fr: "Maison à bardage bois", en: "Timber-clad house", de: "Haus mit Holzfassade", nl: "Woning met houten gevelbekleding" },
   category: "Projet finie",

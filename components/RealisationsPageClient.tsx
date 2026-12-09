@@ -53,7 +53,6 @@ const projectsData: Project[] = [{
   images: [
     "/images/realisations/charbonie/vue-rue.avif",
     "/images/realisations/charbonie/facade.avif",
-    "/images/realisations/charbonie/detail-toiture.avif",
     "/images/realisations/charbonie/angle-rue.avif",
     "/images/realisations/charbonie/balcon.avif",
   ],

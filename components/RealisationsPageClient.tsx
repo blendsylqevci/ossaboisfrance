@@ -20,6 +20,21 @@ type RealisationsPageClientProps = {
 };
 
 const projectsData: Project[] = [{
+  id: "cottage-en-bois",
+  title: {
+    fr: "Cottage en bois",
+    en: "Timber cottage",
+    de: "Landhaus aus Holz",
+    nl: "Houten cottage",
+  },
+  category: "Projet finie",
+  images: [
+    "/images/realisations/cottage-en-bois/vue-ensemble.avif",
+    "/images/realisations/cottage-en-bois/facade.avif",
+    "/images/realisations/cottage-en-bois/pignon.avif",
+    "/images/realisations/cottage-en-bois/porte-laterale.avif",
+  ],
+}, {
   id: "maison-laurent",
   title: "MAISON LAURENT",
   category: "Projet finie",

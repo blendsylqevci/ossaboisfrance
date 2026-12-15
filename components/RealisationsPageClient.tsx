@@ -35,6 +35,52 @@ const projectsData: Project[] = [{
     "/images/realisations/cottage-en-bois/porte-laterale.avif",
   ],
 }, {
+  id: "cottage-avec-terrasse",
+  title: {
+    fr: "Cottage avec terrasse couverte",
+    en: "Cottage with a covered terrace",
+    de: "Landhaus mit überdachter Terrasse",
+    nl: "Cottage met overdekt terras",
+  },
+  category: "Projet finie",
+  images: [
+    "/images/realisations/cottage-avec-terrasse/vue-ensemble.avif",
+    "/images/realisations/cottage-avec-terrasse/angle.avif",
+    "/images/realisations/cottage-avec-terrasse/terrasse.avif",
+    "/images/realisations/cottage-avec-terrasse/facade.avif",
+  ],
+}, {
+  id: "maison-en-l",
+  title: {
+    fr: "Maison en L à bardage bois",
+    en: "L-shaped house with timber cladding",
+    de: "L-förmiges Haus mit Holzfassade",
+    nl: "L-vormige woning met houten gevelbekleding",
+  },
+  category: "Projet finie",
+  images: [
+    "/images/realisations/maison-en-l/vue-ensemble.avif",
+    "/images/realisations/maison-en-l/toiture.avif",
+    "/images/realisations/maison-en-l/facade-laterale.avif",
+    "/images/realisations/maison-en-l/cour.avif",
+  ],
+}, {
+  id: "ecurie-en-bois",
+  title: {
+    fr: "Écurie en bois",
+    en: "Timber stable",
+    de: "Pferdestall aus Holz",
+    nl: "Houten paardenstal",
+  },
+  category: "Projet finie",
+  images: [
+    "/images/realisations/ecurie-en-bois/vue-ensemble.avif",
+    "/images/realisations/ecurie-en-bois/facade.avif",
+    "/images/realisations/ecurie-en-bois/entree.avif",
+    "/images/realisations/ecurie-en-bois/boxes.avif",
+    "/images/realisations/ecurie-en-bois/allee.avif",
+  ],
+}, {
   id: "maison-laurent",
   title: "MAISON LAURENT",
   category: "Projet finie",
@@ -114,8 +160,8 @@ const projectsData: Project[] = [{
   title: "Project A Geneve",
   category: "Projet finie",
   location: "Genève",
-  images: Array.from({ length: 17 }, (_, index) =>
-    `/images/realisations/geneve/${String(index + 1).padStart(2, "0")}.jpg`
+  images: ["01", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17"].map(
+    (number) => `/images/realisations/geneve/${number}.jpg`
   ),
 }, {
   id: "chantier-de",

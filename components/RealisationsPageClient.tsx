@@ -160,9 +160,10 @@ const projectsData: Project[] = [{
   title: "Project A Geneve",
   category: "Projet finie",
   location: "Genève",
-  images: ["01", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17"].map(
-    (number) => `/images/realisations/geneve/${number}.jpg`
-  ),
+  images: [
+    "/images/realisations/geneve/01.jpg",
+    "/images/realisations/geneve/17.jpg",
+  ],
 }, {
   id: "chantier-de",
   title: "Montage sur chantier",
